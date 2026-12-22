@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare Worker that serves the static export in out/. No server code.
+  "name": "johnnyo-dev",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "workers_dev": true,
+  // Cloudflare manages the DNS records and certificates for these.
+  "routes": [
+    { "pattern": "johnnyo.dev", "custom_domain": true },
+    { "pattern": "www.johnnyo.dev", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
