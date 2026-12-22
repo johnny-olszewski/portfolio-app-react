@@ -36,7 +36,7 @@ const AboutMeComponent = () => {
           <h2 className="text-3xl font-bold mb-4">About Me</h2>
           <p className="text-lg max-w-2xl">
             I live in San Diego, where I stayed after my time in the Marine
-            Corps, with my wife and our dog, Mosi. When I'm not working on a
+            Corps, with my wife and our dog, Mosi. When I&apos;m not working on a
             project you can find me outside trying to soak up the southern
             California sun or exploring somewhere new.
           </p>
