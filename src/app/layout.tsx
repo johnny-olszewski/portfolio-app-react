@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import HeaderComponent from "@/components/header-component/HeaderComponent";
 
-const roboto = Roboto({
-  weight: ["300", "400", "500", "700"],
-  subsets: ["latin"],
+const bricolage = localFont({
+  src: "./fonts/bricolage-grotesque-latin.woff2",
+  weight: "200 800",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Meet JohnnyO.dev",
-  description:
-    "Software Engineer. Builder. Portfolio showcasing my work and experience.",
+  title: "Johnny Olszewski · Coming soon",
+  description: "Johnny Olszewski. New site coming soon.",
 };
 
 export default function RootLayout({
@@ -22,9 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={roboto.className}>
-        <HeaderComponent>{children}</HeaderComponent>
-      </body>
+      <body className={bricolage.className}>{children}</body>
     </html>
   );
 }

@@ -1,0 +1,95 @@
+.page {
+  --paper: #f4f5ef;
+  --ink: #18211a;
+  --fern: #46733a;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 22rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem 1.5rem 24vh;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.page ::selection {
+  background: var(--fern);
+  color: var(--paper);
+}
+
+.name {
+  font-weight: 700;
+  font-size: clamp(2.75rem, 8vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.soon {
+  margin-top: clamp(0.75rem, 2vh, 1.25rem);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 3vw, 2.1rem);
+  color: var(--fern);
+}
+
+.link {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(1rem, 3vh, 2rem);
+  padding: 0.6rem;
+  border-radius: 8px;
+  font-size: 1.75rem;
+  line-height: 0;
+  transition: color 0.25s var(--ease);
+}
+
+.link:hover {
+  color: var(--fern);
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--fern);
+  outline-offset: 2px;
+}
+
+/* The leaf art is used as a mask so its color comes from --fern */
+.leaves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: min(52vw, 62vh);
+  aspect-ratio: 1;
+  background: var(--fern);
+  -webkit-mask: url("/images/corner-leaves.webp") left bottom / contain no-repeat;
+  mask: url("/images/corner-leaves.webp") left bottom / contain no-repeat;
+  pointer-events: none;
+  animation: grow 1.6s var(--ease) both;
+}
+
+.right {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+@keyframes grow {
+  from {
+    clip-path: circle(0% at 0% 100%);
+  }
+  to {
+    clip-path: circle(150% at 0% 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaves {
+    animation: none;
+  }
+}
