@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Family reunion hub. Independent of the portfolio Worker in the repo root.
+  "name": "reunion",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  // Only reachable through reunion.johnnyo.dev, where Cloudflare Access sits in front.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "reunion.johnnyo.dev", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Every request, including static files, goes through the identity check first.
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "reunion-db",
+      "database_id": "ec5b6ef1-a01e-4eb7-b7fc-770c28b4a998",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // From the Access application. These are identifiers, not secrets. If blank, the Worker refuses everyone.
+  "vars": {
+    "TEAM_DOMAIN": "https://noisy-term-5ef2.cloudflareaccess.com",
+    "POLICY_AUD": "6a5445be1e8cb08fd13a8f2a1206eafae5f6403bdc4ee572fda559f807a40ecc"
+  }
+}

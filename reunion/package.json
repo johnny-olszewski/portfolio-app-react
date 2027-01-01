@@ -1,0 +1,21 @@
+{
+  "name": "reunion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run db:local && wrangler dev src/dev.ts --port 8790",
+    "db:local": "CI=1 wrangler d1 migrations apply reunion-db --local && wrangler d1 execute reunion-db --local --file members.example.sql",
+    "db:wipe": "wrangler d1 execute reunion-db --local --command \"DELETE FROM votes; DELETE FROM family_info\"",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "wrangler types --include-runtime --include-env=false && tsc",
+    "deploy": "wrangler d1 migrations apply reunion-db --remote && wrangler deploy"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "wrangler": "^4.177.0"
+  }
+}

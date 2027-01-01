@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+worker-configuration.d.ts
+.dev.vars*
+# Real family emails stay out of git. See README.
+members.sql
