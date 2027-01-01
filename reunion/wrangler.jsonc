@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Family reunion hub. Independent of the portfolio Worker in the repo root.
+  "name": "reunion",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  // Only reachable through reunion.johnnyo.dev, where Cloudflare Access sits in front.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "reunion.johnnyo.dev", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Every request, including static files, goes through the identity check first.
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "reunion-db",
+      // Local dev works with this placeholder. Set the real id before deploying.
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // From the Access application. While these are blank the deployed Worker refuses everyone.
+  "vars": {
+    "TEAM_DOMAIN": "",
+    "POLICY_AUD": ""
+  }
+}
