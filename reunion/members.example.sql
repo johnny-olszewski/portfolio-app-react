@@ -6,4 +6,4 @@ INSERT OR IGNORE INTO members (email, family, is_admin) VALUES
   ('clements@example.com', 'Clements', 0),
   ('clements2@example.com', 'Clements', 0),
   ('cook@example.com', 'Cook', 0),
-  ('mayer@example.com', 'Mayer', 0);
+  ('mayers@example.com', 'Mayers', 0);

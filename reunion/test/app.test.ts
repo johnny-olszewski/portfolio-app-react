@@ -123,7 +123,7 @@ test("simultaneous votes from one family count once", async () => {
 
 test("voting is anonymous to other families", async () => {
   await call("/api/vote", await token("cook@example.com"), { ranking: ids });
-  const { json, text } = await call("/api/state", await token("mayer@example.com"));
+  const { json, text } = await call("/api/state", await token("mayers@example.com"));
   assert.equal(json.myRanking, null);
   assert.equal(json.points[ids[0]], 5);
   assert.equal(json.votesIn, 1);
@@ -148,10 +148,10 @@ test("families share dates and notes, before or after voting", async () => {
   assert.equal((await call("/api/notes", cook, { notes: "  Need a crib  " })).status, 200);
   assert.equal((await call("/api/dates", cook, { dates: [late, early] })).status, 200);
 
-  const seen = async () => (await call("/api/state", await token("mayer@example.com"))).json.families;
+  const seen = async () => (await call("/api/state", await token("mayers@example.com"))).json.families;
   const find = (families: any[], name: string) => families.find((family) => family.name === name);
   assert.deepEqual(find(await seen(), "Cook"), { name: "Cook", dates: [early, late], notes: "Need a crib" });
-  assert.deepEqual(find(await seen(), "Mayer"), { name: "Mayer", dates: [], notes: "" });
+  assert.deepEqual(find(await seen(), "Mayers"), { name: "Mayers", dates: [], notes: "" });
 
   await call("/api/dates", cook, { dates: [] });
   assert.deepEqual(find(await seen(), "Cook"), { name: "Cook", dates: [], notes: "Need a crib" });

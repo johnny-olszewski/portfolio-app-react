@@ -1,7 +1,7 @@
 -- The content the site starts with. This runs once, so later deploys never overwrite changes made in the database.
 -- Emails are not here because this repo is public. See members.example.sql.
 
-INSERT INTO families (name, position) VALUES ('Olszewski', 1), ('Clements', 2), ('Cook', 3), ('Mayer', 4);
+INSERT INTO families (name, position) VALUES ('Olszewski', 1), ('Clements', 2), ('Cook', 3), ('Mayers', 4);
 
 INSERT INTO requirements (position, text) VALUES
   (1, 'Room for at least 16 in one rental, with at least five bedrooms'),
