@@ -19,14 +19,13 @@
     {
       "binding": "DB",
       "database_name": "reunion-db",
-      // Local dev works with this placeholder. Set the real id before deploying.
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "ec5b6ef1-a01e-4eb7-b7fc-770c28b4a998",
       "migrations_dir": "migrations"
     }
   ],
-  // From the Access application. While these are blank the deployed Worker refuses everyone.
+  // From the Access application. These are identifiers, not secrets. If blank, the Worker refuses everyone.
   "vars": {
-    "TEAM_DOMAIN": "",
-    "POLICY_AUD": ""
+    "TEAM_DOMAIN": "https://noisy-term-5ef2.cloudflareaccess.com",
+    "POLICY_AUD": "6a5445be1e8cb08fd13a8f2a1206eafae5f6403bdc4ee572fda559f807a40ecc"
   }
 }
