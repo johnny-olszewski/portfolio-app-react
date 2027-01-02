@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Personal dashboard. Independent of the other Workers in this repo.
+  "name": "dashboard",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  // Only reachable through dashboard.johnnyo.dev, where Cloudflare Access sits in front.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "dashboard.johnnyo.dev", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Every request, including static files, goes through the identity check first.
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dashboard-db",
+      "database_id": "6440f825-252f-4d42-8c8d-96ec12ba3b05",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // From the Access application. These are identifiers, not secrets. If blank, the Worker refuses everyone.
+  "vars": {
+    "TEAM_DOMAIN": "https://noisy-term-5ef2.cloudflareaccess.com",
+    "POLICY_AUD": "ed61061de21587959a4a0b04993b80de4d6ca9ea036edccc0aae0f63607e8927"
+  }
+}
