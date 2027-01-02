@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+worker-configuration.d.ts
+.dev.vars*
+# The real routine and workouts stay out of git, since this repo is public. See README.
+private*.sql

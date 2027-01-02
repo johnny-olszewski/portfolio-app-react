@@ -2,14 +2,14 @@ name: Deploy
 
 # Pull requests: lint and build only.
 # Pushes to main (and manual runs): also deploy to Cloudflare.
-# Changes that only touch reunion/ are skipped; reunion.yml handles those.
+# Changes that only touch reunion/ or dashboard/ are skipped; reunion.yml and dashboard.yml handle those.
 # Needs repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
 on:
   pull_request:
-    paths-ignore: ["reunion/**", ".github/workflows/reunion.yml"]
+    paths-ignore: ["reunion/**", "dashboard/**", ".github/workflows/reunion.yml", ".github/workflows/dashboard.yml"]
   push:
     branches: [main]
-    paths-ignore: ["reunion/**", ".github/workflows/reunion.yml"]
+    paths-ignore: ["reunion/**", "dashboard/**", ".github/workflows/reunion.yml", ".github/workflows/dashboard.yml"]
   workflow_dispatch:
 
 permissions:
